@@ -60,6 +60,28 @@ class TestInstaller:
         assert "AppName=Test App" in result
         assert "AppVersion  =1.0.0" in result
         assert "test.exe" in result
+        assert "SetupIconFile" not in result
+        assert "UninstallDisplayIcon" not in result
+
+    def test_installer_render_with_icon(self):
+        installer = Installer(
+            app_name="Test App",
+            app_version="1.0.0",
+            main_executable="test.exe",
+            setup_icon_file=r"C:\build\test.ico",
+        )
+
+        class MockInnosetupCompiler:
+            extra_iss = ""
+
+            def available_languages(self):
+                return []
+
+        result = installer.render(MockInnosetupCompiler())
+
+        assert "SetupIconFile=C:\\build\\test.ico\n" in result
+        assert "UninstallDisplayIcon={app}\\test.exe\n" in result
+        assert "\nAppVersion  =1.0.0" in result
 
     def test_installer_with_files(self):
         files = [

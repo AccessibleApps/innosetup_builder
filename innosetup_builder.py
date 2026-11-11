@@ -101,7 +101,9 @@ AppName={{ installer.app_name }}
 {% endif %}WizardStyle=modern
 DefaultDirName={autopf}\\{{ installer.app_name }}
 DefaultGroupName={{ installer.app_name }}
-AppVersion  ={{ installer.app_version }}
+{% if installer.setup_icon_file %}SetupIconFile={{ installer.setup_icon_file }}
+UninstallDisplayIcon={app}\\{{ installer.main_executable }}
+{% endif %}AppVersion  ={{ installer.app_version }}
 Compression=lzma2/ultra
 VersionInfoProductName={{ installer.app_name }}
 {%- if installer.license_file -%}
@@ -306,6 +308,7 @@ class Installer:
     component_types: List[ComponentType] = field(default=Factory(list))
     components: List[Component] = field(default=Factory(list))
     license_file: Optional[str] = field(default=None)
+    setup_icon_file: Optional[str] = field(default=None)
     output_base_filename: str = field(default="")
     extra_iss: str = field(default="")
 
